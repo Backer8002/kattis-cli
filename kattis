@@ -1,0 +1,2 @@
+#!/bin/sh
+python3.14 "$HOME/kattis-cli/submit.py" "$@"

@@ -155,11 +155,12 @@ class ConfigError(Exception):
     pass
 
 
+hostname:str = "open.kattis.com"
+
 def get_url(cfg: ConfigParser, option: str, default: str) -> str:
     if cfg.has_option('kattis', option):
         return cfg.get('kattis', option)
     else:
-        hostname = cfg.get('kattis', 'hostname')
         return f'https://{hostname}/{default}'
 
 
@@ -468,6 +469,12 @@ Overrides default guess (first part of first filename)""",
         '--language',
         help="""Sets language.
 Overrides default guess (based on suffix of first filename)""",
+    )    
+    parser.add_argument(
+        '-u',
+        '--url',
+        help="""Sets subdomain.
+    Otherwise open kattis""",
     )
     parser.add_argument('-t', '--tag', help=argparse.SUPPRESS)
     parser.add_argument('-f', '--force', help='Force, no confirmation prompt before submission', action='store_true')
@@ -498,6 +505,10 @@ Overrides default guess (based on suffix of first filename)""",
 
     if args.language:
         language = args.language
+
+    if args.url:
+        global hostname
+        hostname = f"{args.url}.kattis.com"
 
     if language is None:
         print(f'''\
